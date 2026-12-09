@@ -1,0 +1,13 @@
+.venv
+.git
+.env
+output
+expected
+assets
+PLAN.md
+**/__pycache__
+**/*.pyc
+.pytest_cache
+.DS_Store
+docs
+results

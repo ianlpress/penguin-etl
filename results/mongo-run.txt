@@ -1,0 +1,10 @@
+Pipeline finished
+  input_file               data/penguins.csv
+  output_file              output/penguin_summary.csv
+  records_read             344
+  duplicates_removed       0
+  records_rejected         2
+  records_kept             342
+  summary_rows_written     5
+  mongo_documents_written  5
+  elapsed_seconds          0.949

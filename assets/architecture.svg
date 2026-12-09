@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 400" font-family="Helvetica, Arial, sans-serif" font-size="13">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#333"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2f855a"/>
+    </marker>
+  </defs>
+  <rect width="1100" height="400" fill="#ffffff"/>
+
+  <!-- Input (host) -->
+  <rect x="20" y="110" width="150" height="80" rx="8" fill="#fff" stroke="#333" stroke-width="1.5"/>
+  <text x="95" y="143" text-anchor="middle" font-weight="bold">Sample input</text>
+  <text x="95" y="165" text-anchor="middle">penguins.csv</text>
+  <text x="95" y="215" text-anchor="middle" font-size="11" fill="#555">copied into the image</text>
+
+  <!-- Container boundary -->
+  <rect x="210" y="40" width="640" height="230" rx="10" fill="#eef4fb" stroke="#2b6cb0" stroke-width="2" stroke-dasharray="8,5"/>
+  <text x="530" y="68" text-anchor="middle" font-weight="bold" fill="#2b6cb0">Docker container (penguin-etl:0.1.0)</text>
+
+  <!-- Extract -->
+  <rect x="235" y="105" width="150" height="90" rx="8" fill="#fff" stroke="#333" stroke-width="1.5"/>
+  <text x="310" y="137" text-anchor="middle" font-weight="bold" font-size="15">Extract</text>
+  <text x="310" y="158" text-anchor="middle" font-size="12">read CSV,</text>
+  <text x="310" y="174" text-anchor="middle" font-size="12">check columns</text>
+
+  <!-- Transform -->
+  <rect x="455" y="105" width="150" height="90" rx="8" fill="#fff" stroke="#333" stroke-width="1.5"/>
+  <text x="530" y="137" text-anchor="middle" font-weight="bold" font-size="15">Transform</text>
+  <text x="530" y="158" text-anchor="middle" font-size="12">clean, add kg,</text>
+  <text x="530" y="174" text-anchor="middle" font-size="12">summarize</text>
+
+  <!-- Load -->
+  <rect x="675" y="105" width="150" height="90" rx="8" fill="#fff" stroke="#333" stroke-width="1.5"/>
+  <text x="750" y="137" text-anchor="middle" font-weight="bold" font-size="15">Load</text>
+  <text x="750" y="158" text-anchor="middle" font-size="12">write CSV + JSON,</text>
+  <text x="750" y="174" text-anchor="middle" font-size="12">optional Atlas</text>
+
+  <!-- Output (host) -->
+  <rect x="900" y="95" width="180" height="110" rx="8" fill="#fff" stroke="#333" stroke-width="1.5"/>
+  <text x="990" y="125" text-anchor="middle" font-weight="bold">output/ (host)</text>
+  <text x="990" y="148" text-anchor="middle" font-size="12">penguin_summary.csv</text>
+  <text x="990" y="166" text-anchor="middle" font-size="12">rejected_rows.csv</text>
+  <text x="990" y="184" text-anchor="middle" font-size="12">run_metrics.json</text>
+  <text x="990" y="230" text-anchor="middle" font-size="11" fill="#555">mounted with -v,</text>
+  <text x="990" y="245" text-anchor="middle" font-size="11" fill="#555">persists after exit</text>
+
+  <!-- MongoDB Atlas (external) -->
+  <rect x="900" y="300" width="180" height="70" rx="8" fill="#f0faf3" stroke="#2f855a" stroke-width="1.5" stroke-dasharray="5,4"/>
+  <text x="990" y="328" text-anchor="middle" font-weight="bold" fill="#2f855a">MongoDB Atlas</text>
+  <text x="990" y="348" text-anchor="middle" font-size="12">penguins.summary</text>
+
+  <!-- Arrows -->
+  <line x1="170" y1="150" x2="233" y2="150" stroke="#333" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <text x="201" y="142" text-anchor="middle" font-size="11" font-weight="bold">CSV</text>
+
+  <line x1="385" y1="150" x2="453" y2="150" stroke="#333" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <text x="419" y="142" text-anchor="middle" font-size="11" font-weight="bold">DataFrame</text>
+
+  <line x1="605" y1="150" x2="673" y2="150" stroke="#333" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <text x="639" y="142" text-anchor="middle" font-size="11" font-weight="bold">summary</text>
+
+  <line x1="825" y1="150" x2="898" y2="150" stroke="#333" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <text x="861" y="142" text-anchor="middle" font-size="11" font-weight="bold">CSV, JSON</text>
+
+  <path d="M750,195 L750,335 L898,335" fill="none" stroke="#2f855a" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#arrow-green)"/>
+  <text x="824" y="327" text-anchor="middle" font-size="11" font-weight="bold" fill="#2f855a">documents</text>
+  <text x="824" y="352" text-anchor="middle" font-size="10" fill="#2f855a">if env vars set</text>
+
+  <!-- Legend -->
+  <line x1="25" y1="320" x2="65" y2="320" stroke="#2b6cb0" stroke-width="2" stroke-dasharray="8,5"/>
+  <text x="75" y="324" font-size="11">container boundary</text>
+  <line x1="25" y1="345" x2="65" y2="345" stroke="#2f855a" stroke-width="1.8" stroke-dasharray="6,4"/>
+  <text x="75" y="349" font-size="11">optional, external service</text>
+</svg>

@@ -1,0 +1,29 @@
+[project]
+name = "penguin-etl"
+version = "0.1.0"
+description = "Containerized ETL pipeline for the Palmer Penguins dataset"
+readme = "README.md"
+authors = [
+    { name = "ianlpress", email = "ianlpress@gmail.com" }
+]
+requires-python = ">=3.13"
+dependencies = [
+    "pandas>=3.1.2",
+    "pymongo>=4.20.2",
+]
+
+[project.scripts]
+penguin-etl = "penguin_etl.pipeline:main"
+
+[build-system]
+requires = ["uv_build>=0.12.15,<0.13.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-p no:cacheprovider"
