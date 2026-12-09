@@ -104,13 +104,6 @@ docker run --rm --env-file .env -v "$(pwd)/output:/app/output" penguin-etl:0.1.0
 
 Each run replaces what's in the collection, so running it twice doesn't double the documents. `.env` is ignored by git and Docker, so the password never ends up in the repo or the image.
 
-## Cloud run (EC2)
-
-I ran the image from `ghcr.io` on an EC2 instance in the AWS Learner Lab. The steps are in [`docs/ec2.md`](docs/ec2.md), and the evidence is in `results/`:
-
-- [`results/ec2-run.txt`](results/ec2-run.txt): the instance info and the pipeline's output
-- [`results/ec2-penguin_summary.csv`](results/ec2-penguin_summary.csv): the summary file saved on the instance
-
 ## Credits
 
 - **Data:** Horst AM, Hill AP, Gorman KB (2020). palmerpenguins. doi:10.5281/zenodo.3960218. Collected by Dr. Kristen Gorman and the Palmer Station LTER. CC0.
