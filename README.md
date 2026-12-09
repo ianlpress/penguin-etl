@@ -108,7 +108,6 @@ Each run replaces what's in the collection, so running it twice doesn't double t
 
 - **Data:** Horst AM, Hill AP, Gorman KB (2020). palmerpenguins. doi:10.5281/zenodo.3960218. Collected by Dr. Kristen Gorman and the Palmer Station LTER. CC0.
 - **Code:** pandas, PyMongo, pytest, and uv. Also, the Dockerfile is based on my DS 2022 Lab 09 assignment.
-- **AI use:** I used Claude Code to help me when I confronted issues in this project.
 
 ## License
 
