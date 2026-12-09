@@ -1,6 +1,6 @@
 # Penguin ETL
 
-This pipeline takes the Palmer Penguins dataset, cleans it, and saves the average body mass (in kg) for each species on each island. It all runs in one Docker container, so the only thing you need installed is Docker.
+This pipeline takes the Palmer Penguins dataset, cleans it, and saves the penguin's average body mass (in kg) for each species on each island. It all runs in one Docker container, so the only thing you have to install is Docker.
 
 ## Architecture
 
@@ -12,7 +12,7 @@ The sample data is copied into the image when it's built. The container writes i
 
 [Palmer Penguins](https://allisonhorst.github.io/palmerpenguins/) ([CSV](https://raw.githubusercontent.com/allisonhorst/palmerpenguins/main/inst/extdata/penguins.csv)): 344 penguins with species, island, body measurements, sex, and year. Missing values are written as `NA`. A fixed copy is saved in `data/penguins.csv`.
 
-## What the pipeline does
+## What the pipeline does - ETL!
 
 - **Extract:** reads the CSV and checks that all 8 expected columns are there
 - **Transform:**
@@ -24,7 +24,7 @@ The sample data is copied into the image when it's built. The container writes i
   - counts penguins and averages their mass by species and island
 - **Load:** writes the summary, the rejected rows, and the run metrics to `output/`, and optionally to MongoDB Atlas
 
-## Build, run, and test
+## Build - run - test
 
 Build the image:
 
@@ -46,7 +46,7 @@ docker run --rm --entrypoint pytest penguin-etl:0.1.0 -v
 
 The tests in `tests/` use a small 7-row sample (`tests/sample_penguins.csv`) and cover extraction, the transformations, missing/invalid data, loading, and the full pipeline.
 
-### Run it without building
+### Running it without building
 
 The image is on the GitHub Container Registry, so this works without cloning or building anything:
 
@@ -84,7 +84,7 @@ The metrics it prints for that run:
   elapsed_seconds          0.009
 ```
 
-The 2 rejected rows are the two penguins with no measurements at all.
+The 2 rejected rows are the two penguins with no measurements.
 
 ## Configuration (optional): MongoDB Atlas
 
@@ -114,8 +114,8 @@ I ran the image from `ghcr.io` on an EC2 instance in the AWS Learner Lab. The st
 ## Credits
 
 - **Data:** Horst AM, Hill AP, Gorman KB (2020). palmerpenguins. doi:10.5281/zenodo.3960218. Collected by Dr. Kristen Gorman and the Palmer Station LTER. CC0.
-- **Code:** pandas, PyMongo, pytest, and uv. The Dockerfile is based on my DS 2022 Lab 09 one.
-- **AI use:** I used Claude Code to help write the code, tests, Dockerfile, diagram, and README.
+- **Code:** pandas, PyMongo, pytest, and uv. Also, the Dockerfile is based on my DS 2022 Lab 09 assignment.
+- **AI use:** I used Claude Code to help me when I confronted issues in this project.
 
 ## License
 
