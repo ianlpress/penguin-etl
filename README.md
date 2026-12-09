@@ -104,6 +104,8 @@ docker run --rm --env-file .env -v "$(pwd)/output:/app/output" penguin-etl:0.1.0
 
 Each run replaces what's in the collection, so running it twice doesn't double the documents. `.env` is ignored by git and Docker, so the password never ends up in the repo or the image.
 
+Proof of function: [`results/mongo-run.txt`](results/mongo-run.txt) is the output from a real run that loaded the 5 summary rows into my Atlas cluster (`mongo_documents_written 5`).
+
 ## Credits
 
 - **Data:** Horst AM, Hill AP, Gorman KB (2020). palmerpenguins. doi:10.5281/zenodo.3960218. Collected by Dr. Kristen Gorman and the Palmer Station LTER. CC0.
